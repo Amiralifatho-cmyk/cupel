@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>چندتا سوال ازت دارم 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    min-height: 100vh; overflow: hidden;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,.25), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(255,182,193,.35), transparent 45%),
+      linear-gradient(135deg, #ff6b9d, #c2185b 55%, #6a1b4d);
+    background-size: 200% 200%;
+    animation: glow 12s ease-in-out infinite;
+    display: flex; align-items: flex-end; justify-content: center; text-align: center;
+    padding-bottom: 6vh;
+    -webkit-user-select: none; user-select: none;
+  }
+  @keyframes glow { 0%,100% { background-position: 0% 0%; } 50% { background-position: 100% 100%; } }
+
+  /* ===== عکس پس‌زمینه با حرکت سینمایی ===== */
+  .photo {
+    position: fixed; inset: -6%; z-index: 0; pointer-events: none;
+    background: url("bg.jpg") center 40% / cover no-repeat;
+    animation: kenburns 28s ease-in-out infinite alternate;
+  }
+  @keyframes kenburns {
+    0%   { transform: scale(1)    translate(0, 0); }
+    50%  { transform: scale(1.1)  translate(-1.5%, 1%); }
+    100% { transform: scale(1.06) translate(1.5%, -1%); }
+  }
+  /* رنگ صورتی-زرشکی عاشقانه روی عکس */
+  .tint {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(255,64,129,.28), rgba(106,27,77,.15) 45%, rgba(60,10,40,.75));
+    mix-blend-mode: soft-light;
+    animation: tint 8s ease-in-out infinite alternate;
+  }
+  @keyframes tint { from { opacity: .8; } to { opacity: 1; } }
+  /* تاریکی دور لبه‌ها */
+  .vignette {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background: radial-gradient(ellipse at 50% 40%, transparent 45%, rgba(40,5,25,.7) 100%);
+  }
+  /* برق نوری که از روی عکس رد میشه */
+  .shine {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  }
+  .shine::before {
+    content: ""; position: absolute; top: -50%; left: -60%; width: 40%; height: 200%;
+    background: linear-gradient(90deg, transparent, rgba(255,220,235,.22), transparent);
+    transform: rotate(20deg); animation: sweep 7s ease-in-out infinite;
+  }
+  @keyframes sweep {
+    0%, 60% { left: -60%; }
+    100%    { left: 130%; }
+  }
+  /* ===== موشن‌های پس‌زمینه ===== */
+  #fx { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+
+  /* قلب‌هایی که با پیچ‌وتاب بالا میرن */
+  .bg-heart {
+    position: absolute; bottom: -60px;
+    animation: rise linear forwards;
+  }
+  .bg-heart span {
+    display: inline-block; animation: sway ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 6px rgba(255,255,255,.8));
+  }
+  @keyframes rise {
+    0%   { transform: translateY(0) scale(.6); opacity: 0; }
+    10%  { opacity: 1; }
+    85%  { opacity: .9; }
+    100% { transform: translateY(-120vh) scale(1.1); opacity: 0; }
+  }
+  @keyframes sway {
+    from { transform: translateX(-25px) rotate(-18deg); }
+    to   { transform: translateX(25px) rotate(18deg); }
+  }
+
+  /* حباب‌های نورانی محو (بوکه) */
+  .bokeh {
+    position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,255,255,.55), rgba(255,182,193,.15) 60%, transparent 70%);
+    filter: blur(2px); animation: float ease-in-out infinite alternate;
+  }
+  @keyframes float {
+    from { transform: translate(0, 0) scale(1); opacity: .35; }
+    to   { transform: translate(var(--dx), var(--dy)) scale(1.3); opacity: .7; }
+  }
+
+  /* ستاره‌های چشمک‌زن */
+  .sparkle {
+    position: absolute; color: #fff; text-shadow: 0 0 8px #fff, 0 0 16px #ffb6c1;
+    animation: twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(.3) rotate(0); }
+    50%      { opacity: 1; transform: scale(1) rotate(90deg); }
+  }
+
+  /* قلب بزرگ تپنده پشت کارت */
+  .big-heart {
+    position: fixed; left: 50%; top: 50%; z-index: 0; pointer-events: none;
+    font-size: min(140vw, 900px); line-height: 1; color: #ff2e7e;
+    transform: translate(-50%, -50%); opacity: .07; mix-blend-mode: screen;
+    filter: blur(3px) drop-shadow(0 0 60px #ff5c9d);
+    animation: heartbeat 1.4s ease-in-out infinite;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    15%      { transform: translate(-50%, -50%) scale(1.08); }
+    30%      { transform: translate(-50%, -50%) scale(1); }
+    45%      { transform: translate(-50%, -50%) scale(1.12); }
+  }
+
+  /* موج‌های عشق که از وسط پخش میشن */
+  .ring {
+    position: fixed; left: 50%; top: 50%; z-index: 0; pointer-events: none;
+    width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.5); animation: ripple 4.2s ease-out infinite;
+  }
+  .ring:nth-child(2) { animation-delay: 1.4s; }
+  .ring:nth-child(3) { animation-delay: 2.8s; }
+  @keyframes ripple {
+    from { transform: scale(.5); opacity: .8; }
+    to   { transform: scale(4); opacity: 0; }
+  }
+
+  /* قلب‌هایی که دنبال موس/انگشت میان و انفجار قلب با لمس */
+  .trail, .burst {
+    position: fixed; pointer-events: none; z-index: 5;
+    filter: drop-shadow(0 0 4px rgba(255,255,255,.9));
+  }
+  .trail { animation: trail .9s ease-out forwards; }
+  @keyframes trail {
+    from { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    to   { transform: translate(-50%, -150%) scale(.3); opacity: 0; }
+  }
+  .burst { animation: burst 1s cubic-bezier(.2,.7,.3,1) forwards; }
+  @keyframes burst {
+    from { transform: translate(-50%, -50%) scale(.4); opacity: 1; }
+    to   { transform: translate(calc(-50% + var(--bx)), calc(-50% + var(--by))) scale(1.2) rotate(var(--br)); opacity: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .big-heart, .ring, .bokeh, .sparkle { animation: none; }
+  }
+  .card {
+    position: relative; z-index: 1;
+    background: rgba(255,255,255,.78);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-radius: 28px; padding: 26px 24px;
+    width: min(92vw, 440px);
+    box-shadow: 0 20px 60px rgba(106, 27, 77, .45), 0 0 0 6px rgba(255,255,255,.25);
+  }
+  .card::before, .card::after {
+    position: absolute; font-size: 34px; content: "💕";
+  }
+  .card::before { top: -18px; right: -14px; transform: rotate(15deg); }
+  .card::after  { bottom: -16px; left: -12px; transform: rotate(-15deg); content: "💘"; }
+  .step { color: #e05a8a; font-size: 14px; }
+  .emoji { font-size: 76px; margin-top: 8px; }
+  h1 { color: #c2185b; font-size: 24px; margin: 14px 0 28px; line-height: 1.6; min-height: 78px; }
+  .buttons { position: relative; height: 56px; }
+  button {
+    position: absolute; top: 0; width: 46%;
+    font-family: inherit; font-size: 19px; font-weight: 700;
+    border: none; border-radius: 50px; padding: 12px 0; cursor: pointer;
+    transition: right .25s ease;
+  }
+  #yes { right: 0; background: linear-gradient(135deg, #ff4d8d, #e91e63); color: #fff; box-shadow: 0 6px 18px rgba(233,30,99,.45); }
+  #no  { right: 54%; background: #fde4ec; color: #a35b77; }
+  .msg { margin-top: 16px; color: #999; font-size: 14px; min-height: 20px; }
+  .done { display: none; }
+  .heart { position: fixed; bottom: -40px; pointer-events: none; animation: fly linear forwards; }
+  @keyframes fly { to { transform: translateY(-115vh) rotate(360deg); opacity: 0; } }
+  /* ===== تقویم انتخاب تاریخ ===== */
+  .cal { display: none; }
+  .cal-title { color: #c2185b; font-weight: 700; margin-bottom: 8px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; direction: rtl; }
+  .cal-head { font-size: 12px; color: #e05a8a; font-weight: 700; padding: 2px 0; }
+  .day {
+    font-family: inherit; font-size: 15px; font-weight: 700; aspect-ratio: 1;
+    border: none; border-radius: 12px; cursor: pointer;
+    background: #fde4ec; color: #a35b77; transition: transform .15s, background .2s;
+    position: static; width: auto; padding: 0;
+  }
+  .day:hover { transform: scale(1.08); }
+  .day.past { opacity: .35; cursor: default; }
+  .day.past:hover { transform: none; }
+  .day.picked {
+    background: linear-gradient(135deg, #ff4d8d, #e91e63); color: #fff;
+    transform: scale(1.18); box-shadow: 0 6px 16px rgba(233,30,99,.5);
+  }
+  .day.nope { animation: nope .4s; background: #ffd0d0; }
+  @keyframes nope {
+    0%,100% { transform: translateX(0); } 20% { transform: translateX(-5px) rotate(-6deg); }
+    60% { transform: translateX(5px) rotate(6deg); }
+  }
+  /* ===== سوال چندگزینه‌ای ===== */
+  .choices { display: none; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choice {
+    position: static; width: auto; padding: 14px 8px;
+    font-family: inherit; font-size: 16px; font-weight: 700; line-height: 1.5;
+    border: none; border-radius: 18px; cursor: pointer;
+    background: #fde4ec; color: #a35b77; transition: transform .15s, background .2s;
+  }
+  .choice .ic { display: block; font-size: 28px; }
+  .choice:hover { transform: scale(1.04); }
+  .choice.picked {
+    background: linear-gradient(135deg, #ff4d8d, #e91e63); color: #fff;
+    transform: scale(1.08); box-shadow: 0 6px 16px rgba(233,30,99,.5);
+  }
+  .choice.nope { animation: nope .4s; background: #ffd0d0; }
+  .pop { animation: pop .35s; }
+  @keyframes pop { 0%{transform:scale(.8);opacity:0} 100%{transform:scale(1);opacity:1} }
+</style>
+</head>
+<body>
+  <div class="photo"></div>
+  <div class="tint"></div>
+  <div class="vignette"></div>
+  <div class="shine"></div>
+  <div id="fx">
+    <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+  </div>
+  <div class="big-heart">❤</div>
+
+  <div class="card" id="ask">
+    <div class="step" id="step"></div>
+    <div class="emoji" id="emoji"></div>
+    <h1 id="question"></h1>
+    <div class="buttons" id="buttons">
+      <button id="yes">آره</button>
+      <button id="no">نه</button>
+    </div>
+    <div class="cal" id="cal">
+      <div class="cal-title" id="calTitle"></div>
+      <div class="cal-grid" id="calGrid"></div>
+    </div>
+    <div class="choices" id="choices"></div>
+    <p class="msg" id="msg"></p>
+  </div>
+
+  <div class="card done" id="done">
+    <div class="emoji">🥰</div>
+    <h1>همه‌ی جواب‌ها آره بود! 😌<br>پس رسماً مال منی ❤️</h1>
+    <p class="msg" id="dateNote" style="color:#c2185b;font-weight:700;font-size:17px"></p>
+  </div>
+
+<script>
+  // ---- سوال‌ها رو هرجور خواستی عوض کن (هرچندتا خواستی) ----
+  const QUESTIONS = [
+    { q: "میای بریم بیرون؟", e: "👩‍❤️‍👨" },
+    // سوال تاریخ: فقط روز DAY از ماه قابل انتخابه، بقیه‌ی روزها نه میگن
+    { q: "چه تاریخی بریم؟", e: "📅", type: "date", year: 2026, month: 12, day: 9 },
+    // سوال چندگزینه‌ای: فقط گزینه‌ی شماره‌ی answer قبول میشه (از ۰ شمرده میشه)
+    { q: "کجا بریم؟", e: "🗺️", type: "choice", answer: 1, isPlace: true, options: [
+        { t: "کافه", ic: "☕" },
+        { t: "کریسمس مارکت", ic: "🎄" },
+        { t: "گردش توی شهر", ic: "🌃" },
+        { t: "شام رمانتیک", ic: "🕯️" },
+    ] },
+    { q: "دوستم داری؟", e: "🥰" },
+    { q: "منو از همه خوشگل‌تر می‌دونی؟", e: "😎" },
+    { q: "تو سفیدتری یا من؟", e: "🤍", type: "choice", answer: 1,
+      ok: "دیدی؟ خودتم قبول داری 😎🤍",
+      nope: ["نوچ، اشتباه شد 😏", "مطمئنی؟ یه نگاه به آینه بنداز 🪞", "قبول نیست 🤭", "دوباره فکر کن 😜"],
+      options: [
+        { t: "روژیتا سفیدتره", ic: "👱‍♀️" },
+        { t: "امیر سفیدتره", ic: "🤵" },
+    ] },
+    { q: "منو می‌بخشی اگه یه وقت اذیتت کردم؟", e: "🙏" },
+    { q: "تا آخرش با منی؟", e: "💍" },
+  ];
+  // ----------------------------------------------------------
+  // ترفند: تا موس/انگشت میره سمت "نه"، جای دو تا دکمه عوض میشه
+
+  const yes = document.getElementById("yes");
+  const no = document.getElementById("no");
+  const msg = document.getElementById("msg");
+  const card = document.getElementById("ask");
+  let i = 0, swapped = false;
+
+  function show() {
+    document.getElementById("step").textContent = "سوال " + (i + 1) + " از " + QUESTIONS.length;
+    document.getElementById("question").textContent = QUESTIONS[i].q;
+    document.getElementById("emoji").textContent = QUESTIONS[i].e;
+    msg.textContent = "";
+    const type = QUESTIONS[i].type;
+    const isDate = type === "date", isChoice = type === "choice", special = isDate || isChoice;
+    document.getElementById("buttons").style.display = special ? "none" : "";
+    document.getElementById("cal").style.display = isDate ? "block" : "none";
+    document.getElementById("choices").style.display = isChoice ? "grid" : "none";
+    // تو سوال‌های خاص کارت جمع‌وجورتر باشه که عکس پشتش دیده بشه
+    document.getElementById("emoji").style.fontSize = special ? "42px" : "";
+    document.getElementById("question").style.minHeight = special ? "0" : "";
+    document.getElementById("question").style.marginBottom = special ? "12px" : "";
+    if (isDate) buildCalendar(QUESTIONS[i]);
+    if (isChoice) buildChoices(QUESTIONS[i]);
+    card.classList.remove("pop"); void card.offsetWidth; card.classList.add("pop");
+  }
+
+  // ===== تقویم =====
+  const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  const WEEKDAYS = ["شنبه", "یکشنبه", "دوشنبه", "سه‌شنبه", "چهارشنبه", "پنجشنبه", "جمعه"];
+  const MONTHS = ["ژانویه", "فوریه", "مارس", "آوریل", "مه", "ژوئن", "ژوئیه", "اوت", "سپتامبر", "اکتبر", "نوامبر", "دسامبر"];
+  const NOPE = [
+    "اون روز نمیشه 🙈", "نوچ، یه روز دیگه 😏", "اون روز من کار دارم 😅",
+    "نه اونو نمی‌خوام 🤭", "اون روز دلم نمی‌خواد 😌", "یکی دیگه بزن 😜"
+  ];
+  let picked = null;
+
+  function buildCalendar(Q) {
+    const grid = document.getElementById("calGrid");
+    grid.innerHTML = "";
+    document.getElementById("calTitle").textContent = MONTHS[Q.month - 1] + " " + fa(Q.year);
+    ["ش", "ی", "د", "س", "چ", "پ", "ج"].forEach(w => {
+      const h = document.createElement("div");
+      h.className = "cal-head"; h.textContent = w; grid.appendChild(h);
+    });
+    const first = new Date(Q.year, Q.month - 1, 1);
+    const offset = (first.getDay() + 1) % 7;            // هفته از شنبه شروع میشه
+    const days = new Date(Q.year, Q.month, 0).getDate();
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    for (let k = 0; k < offset; k++) grid.appendChild(document.createElement("div"));
+    let wrong = 0;
+    for (let d = 1; d <= days; d++) {
+      const b = document.createElement("button");
+      const date = new Date(Q.year, Q.month - 1, d);
+      b.className = "day";
+      b.textContent = fa(d);
+      if (date < today && d !== Q.day) b.classList.add("past");
+      b.addEventListener("click", () => {
+        if (b.classList.contains("past") || picked) return;
+        if (d === Q.day) {
+          picked = WEEKDAYS[(date.getDay() + 1) % 7] + " " + fa(d) + " " + MONTHS[Q.month - 1];
+          b.classList.add("picked");
+          msg.textContent = "قرارمون: " + picked + " 💖";
+          setTimeout(next, 1400);
+          return;
+        }
+        b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope");
+        msg.textContent = NOPE[wrong++ % NOPE.length];
+      });
+      grid.appendChild(b);
+    }
+  }
+
+  function swap(e) {
+    if (e && e.type === "touchstart") e.preventDefault();
+    swapped = !swapped;
+    yes.style.right = swapped ? "54%" : "0";
+    no.style.right  = swapped ? "0" : "54%";
+    const lines = ["اِ! جاشون عوض شد 🤭", "دکمه‌ی نه خجالتیه 😳", "نه نداریم اینجا 😏"];
+    msg.textContent = lines[Math.floor(Math.random() * lines.length)];
+  }
+
+  no.addEventListener("mouseenter", swap);
+  no.addEventListener("touchstart", swap, { passive: false });
+  no.addEventListener("click", swap); // برای کیبورد و هر حالت دیگه
+
+  // ===== گزینه‌ها =====
+  const NOPE_PLACE = [
+    "نه، اونجا نه 🙈", "اونجا رو قبلاً رفتیم 😅", "نوچ 😏",
+    "یه جای بهتر سراغ دارم 😌", "اونجا نمیشه 🤭", "یکی دیگه بزن 😜"
+  ];
+  let place = null;
+
+  function buildChoices(Q) {
+    const box = document.getElementById("choices");
+    box.innerHTML = "";
+    let wrong = 0, done = false;
+    Q.options.forEach((o, idx) => {
+      const b = document.createElement("button");
+      b.className = "choice";
+      b.innerHTML = '<span class="ic"></span><span class="tx"></span>';
+      b.querySelector(".ic").textContent = o.ic;
+      b.querySelector(".tx").textContent = o.t;
+      b.addEventListener("click", () => {
+        if (done) return;
+        if (idx === Q.answer) {
+          done = true;
+          b.classList.add("picked");
+          if (Q.isPlace) {
+            place = o.t + " " + o.ic;
+            msg.textContent = "آخ جون! میریم " + place + " 💖";
+          } else {
+            msg.textContent = Q.ok || "آفرین 💖";
+          }
+          setTimeout(next, 1400);
+          return;
+        }
+        b.classList.remove("nope"); void b.offsetWidth; b.classList.add("nope");
+        const list = Q.nope || NOPE_PLACE;
+        msg.textContent = list[wrong++ % list.length];
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function next() {
+    i++;
+    if (i < QUESTIONS.length) { show(); return; }
+    card.style.display = "none";
+    document.getElementById("done").style.display = "block";
+    const note = [];
+    if (picked) note.push("📅 قرارمون: " + picked);
+    if (place) note.push("📍 " + place);
+    document.getElementById("dateNote").innerHTML = note.map(t => {
+      const s = document.createElement("div"); s.textContent = t; return s.outerHTML;
+    }).join("");
+    hearts();
+  }
+  yes.addEventListener("click", next);
+
+  function hearts() {
+    const list = ["❤️", "💜", "💕", "💗", "💘", "🌸", "✨"];
+    setInterval(() => {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = list[Math.floor(Math.random() * list.length)];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = 18 + Math.random() * 30 + "px";
+      h.style.animationDuration = 3 + Math.random() * 3 + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 6000);
+    }, 150);
+  }
+
+  // ===== موشن‌های پس‌زمینه =====
+  const fx = document.getElementById("fx");
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const HEARTS = ["❤️", "💖", "💕", "💗", "💓", "💞", "🤍", "🩷"];
+
+  // قلب‌های پیچ‌وتاب‌خور
+  setInterval(() => {
+    const h = document.createElement("div");
+    h.className = "bg-heart";
+    const s = document.createElement("span");
+    s.textContent = pick(HEARTS);
+    s.style.animationDuration = rand(1.5, 3) + "s";
+    h.appendChild(s);
+    h.style.left = rand(0, 100) + "vw";
+    h.style.fontSize = rand(14, 38) + "px";
+    const dur = rand(7, 13);
+    h.style.animationDuration = dur + "s";
+    fx.appendChild(h);
+    setTimeout(() => h.remove(), dur * 1000);
+  }, 380);
+
+  // حباب‌های نورانی (یه بار ساخته میشن و همیشه شناورن)
+  for (let k = 0; k < 14; k++) {
+    const b = document.createElement("div");
+    b.className = "bokeh";
+    const size = rand(30, 140);
+    b.style.width = b.style.height = size + "px";
+    b.style.left = rand(-5, 95) + "vw";
+    b.style.top = rand(-5, 95) + "vh";
+    b.style.setProperty("--dx", rand(-80, 80) + "px");
+    b.style.setProperty("--dy", rand(-80, 80) + "px");
+    b.style.animationDuration = rand(5, 11) + "s";
+    b.style.animationDelay = -rand(0, 10) + "s";
+    fx.appendChild(b);
+  }
+
+  // ستاره‌های چشمک‌زن
+  for (let k = 0; k < 28; k++) {
+    const s = document.createElement("div");
+    s.className = "sparkle";
+    s.textContent = pick(["✦", "✧", "⋆", "✨"]);
+    s.style.left = rand(0, 100) + "vw";
+    s.style.top = rand(0, 100) + "vh";
+    s.style.fontSize = rand(8, 20) + "px";
+    s.style.animationDuration = rand(1.8, 4) + "s";
+    s.style.animationDelay = -rand(0, 4) + "s";
+    fx.appendChild(s);
+  }
+
+  // قلب‌هایی که دنبال موس/انگشت میان
+  let last = 0;
+  window.addEventListener("pointermove", e => {
+    const now = Date.now();
+    if (now - last < 60) return;
+    last = now;
+    const t = document.createElement("div");
+    t.className = "trail";
+    t.textContent = pick(["💗", "💖", "✨", "🩷"]);
+    t.style.left = e.clientX + "px";
+    t.style.top = e.clientY + "px";
+    t.style.fontSize = rand(12, 22) + "px";
+    document.body.appendChild(t);
+    setTimeout(() => t.remove(), 900);
+  });
+
+  // هرجا دست بزنه انفجار قلب
+  window.addEventListener("pointerdown", e => {
+    for (let k = 0; k < 12; k++) {
+      const b = document.createElement("div");
+      b.className = "burst";
+      b.textContent = pick(HEARTS);
+      const ang = (Math.PI * 2 * k) / 12;
+      const dist = rand(60, 140);
+      b.style.setProperty("--bx", Math.cos(ang) * dist + "px");
+      b.style.setProperty("--by", Math.sin(ang) * dist + "px");
+      b.style.setProperty("--br", rand(-90, 90) + "deg");
+      b.style.left = e.clientX + "px";
+      b.style.top = e.clientY + "px";
+      b.style.fontSize = rand(14, 26) + "px";
+      document.body.appendChild(b);
+      setTimeout(() => b.remove(), 1000);
+    }
+  });
+
+  show();
+</script>
+</body>
+</html>

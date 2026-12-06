@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>یه سوال مهم 💍</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    min-height: 100vh; overflow: hidden;
+    background: radial-gradient(circle at top, #fff0f5, #ffc2d1);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    -webkit-user-select: none; user-select: none;
+  }
+  .wrap { width: min(94vw, 560px); }
+  .emoji { font-size: 90px; transition: transform .3s; }
+  h1 { color: #d6336c; font-size: 28px; margin: 14px 0 30px; line-height: 1.6; }
+  .buttons { display: flex; gap: 18px; justify-content: center; align-items: center; flex-wrap: wrap; }
+  button {
+    font-family: inherit; font-weight: 700; border: none; border-radius: 50px;
+    cursor: pointer; transition: all .3s ease;
+  }
+  #yes {
+    background: #2fb344; color: #fff; font-size: 20px; padding: 12px 34px;
+    box-shadow: 0 6px 18px rgba(47,179,68,.35);
+  }
+  #no { background: #e03131; color: #fff; font-size: 20px; padding: 12px 34px; }
+  .done { display: none; }
+  .heart { position: fixed; bottom: -40px; pointer-events: none; animation: fly linear forwards; }
+  @keyframes fly { to { transform: translateY(-115vh) rotate(360deg); opacity: 0; } }
+</style>
+</head>
+<body>
+  <div class="wrap" id="ask">
+    <div class="emoji" id="face">🥺</div>
+    <h1 id="question">با من می‌مونی؟</h1>
+    <div class="buttons">
+      <button id="yes">آره ❤️</button>
+      <button id="no">نه</button>
+    </div>
+  </div>
+
+  <div class="wrap done" id="done">
+    <div class="emoji">💍</div>
+    <h1>آخ جوون! 🥳<br>تا آخرش با همیم ❤️</h1>
+  </div>
+
+<script>
+  // ---- متن‌ها رو هرجور خواستی عوض کن ----
+  const QUESTION = "با من می‌مونی؟";
+  const NO_TEXTS = [
+    "نه", "مطمئنی؟", "واقعاً؟ 🥺", "یه بار دیگه فکر کن", "دلم می‌شکنه ها 💔",
+    "گریه‌م می‌گیره 😭", "قول میدم پشیمون نشی", "خواهش می‌کنم 🙏",
+    "آخرین فرصته!", "باشه... دیگه دکمه نداری 😏"
+  ];
+  const FACES = ["🥺", "😢", "😭", "💔", "😿", "🙏", "😤", "🫠", "😵", "😶"];
+  // ---------------------------------------
+
+  document.getElementById("question").textContent = QUESTION;
+  const yes = document.getElementById("yes");
+  const no = document.getElementById("no");
+  const face = document.getElementById("face");
+  let count = 0;
+
+  no.addEventListener("click", () => {
+    count++;
+    // دکمه‌ی آره هی بزرگتر میشه
+    const size = 20 + count * 9;
+    yes.style.fontSize = size + "px";
+    yes.style.padding = (12 + count * 4) + "px " + (34 + count * 10) + "px";
+    // دکمه‌ی نه کوچیک‌تر میشه و متنش عوض میشه
+    no.style.fontSize = Math.max(11, 20 - count * 1.2) + "px";
+    no.textContent = NO_TEXTS[Math.min(count, NO_TEXTS.length - 1)];
+    face.textContent = FACES[Math.min(count, FACES.length - 1)];
+    face.style.transform = "scale(" + (1 + count * 0.05) + ")";
+    if (count >= NO_TEXTS.length - 1) {
+      setTimeout(() => {
+        no.style.opacity = "0";
+        setTimeout(() => no.remove(), 300);
+      }, 900);
+    }
+  });
+
+  yes.addEventListener("click", () => {
+    document.getElementById("ask").style.display = "none";
+    document.getElementById("done").style.display = "block";
+    hearts();
+  });
+
+  function hearts() {
+    const list = ["❤️", "💖", "💕", "💗", "💘", "🌹", "✨"];
+    setInterval(() => {
+      const h = document.createElement("div");
+      h.className = "heart";
+      h.textContent = list[Math.floor(Math.random() * list.length)];
+      h.style.left = Math.random() * 100 + "vw";
+      h.style.fontSize = 18 + Math.random() * 30 + "px";
+      h.style.animationDuration = 3 + Math.random() * 3 + "s";
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 6000);
+    }, 150);
+  }
+</script>
+</body>
+</html>
